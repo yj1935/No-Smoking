@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>No Smoking Together · 글 남기기</title>
     <link rel="stylesheet" href="styles.css">
+    <script src="load-config.js" defer></script>
     <script src="guestbook.js" defer></script>
   </head>
   <body>
@@ -17,29 +18,43 @@
       </nav>
     </header>
     <main>
-      <h3>작성 순서</h3>
-      <ol>
-        <li>닉네임을 입력한다.</li>
-        <li>메시지를 적고 남기기 버튼을 누른다.</li>
-      </ol>
-     <form id="guestbook-form">
-        <p>
-          <label for="name">닉네임</label>
-          <input id="name" type="text" placeholder="예: 금연X일차">
-        </p>
-        <p>
-          <label for="password">비밀번호</label>
-          <input id="password" type="password" maxlength="4" inputmode="numeric" placeholder="숫자 4자리">
-        </p>
-        <p>
-          <label for="message">메시지</label>
-          <textarea id="message" rows="4" placeholder="자유롭게 한 줄을 남겨주세요."></textarea>
-        </p>
-        <button type="submit">남기기</button>
-      </form>
-      <div id="notice"></div>
-      <h3>남겨진 글</h3>
-      <ul class="card" id="list"></ul>
+      <p id="config-status" class="card" role="status">설정 확인 중</p>
+      <div id="notice" role="status"></div>
+
+      <fieldset id="actions" style="border: 0; padding: 0; margin: 0;" aria-label="방명록" disabled>
+        <h3>작성 순서</h3>
+        <ol class="card">
+          <li>닉네임을 입력한다.</li>
+          <li>비밀번호(숫자 4자리)와 메시지를 적고 남기기 버튼을 누른다.</li>
+        </ol>
+
+        <form id="guestbook-form" class="card">
+          <p>
+            <label for="name">닉네임</label><br>
+            <input id="name" type="text" maxlength="30" placeholder="예: 금연X일차" required>
+          </p>
+          <p>
+            <label for="password">비밀번호</label><br>
+            <input id="password" type="password" maxlength="4" inputmode="numeric" placeholder="숫자 4자리" required>
+          </p>
+          <p>
+            <label for="message">메시지</label><br>
+            <textarea id="message" rows="3" maxlength="500" placeholder="자유롭게 한 줄을 남겨주세요." required></textarea>
+          </p>
+          <button id="submit-button" type="submit">남기기</button>
+        </form>
+
+        <h3>남겨진 글</h3>
+        <section class="card">
+          <button id="reload-button" type="button">목록 보기</button>
+          <p id="load-notice" role="status"></p>
+          <p>
+            <label for="edit-message">수정할 내용</label><br>
+            <textarea id="edit-message" rows="2" maxlength="500" placeholder="수정할 내용을 적은 뒤 해당 글의 수정 버튼을 누르세요."></textarea>
+          </p>
+          <ul id="list"></ul>
+        </section>
+      </fieldset>
     </main>
     <footer>
       <p>금연 커뮤니티</p>
