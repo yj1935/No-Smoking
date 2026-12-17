@@ -34,6 +34,11 @@ nav a:hover {
   text-decoration: underline;
 }
 
+img {
+  max-width: 100%;
+  height: auto;
+}
+
 .card {
   background-color: #ffffff;
   padding: 16px;
@@ -51,12 +56,42 @@ button {
   cursor: pointer;
   font-size: 14px;
   font-weight: bold;
-  margin-right: 8px;
+  margin: 0 8px 8px 0;
   transition: background-color 0.2s;
 }
 
 button:hover {
   background-color: #146c43;
+}
+
+.small-btn {
+  padding: 4px 10px;
+  font-size: 12px;
+  margin: 0 0 0 6px;
+}
+
+.delete-btn {
+  background-color: #dc3545;
+  color: #ffffff;
+}
+
+.delete-btn:hover {
+  background-color: #b02a37;
+}
+
+#notice {
+  min-height: 1.2em;
+  color: #0f5132;
+  font-weight: bold;
+  margin: 8px 0;
+}
+
+#list {
+  list-style-position: inside;
+}
+
+#list li {
+  margin-bottom: 8px;
 }
 
 input,
@@ -79,6 +114,7 @@ footer {
 @media (max-width: 600px) {
   nav {
     flex-direction: column;
+    gap: 8px;
   }
 }
 
@@ -112,6 +148,30 @@ body.dark button {
 
 body.dark button:hover {
   background-color: #17a2b8;
+}
+
+body.dark .delete-btn {
+  background-color: #e35d6a;
+  color: #1a0b0d;
+}
+
+body.dark .delete-btn:hover {
+  background-color: #f0808a;
+}
+
+body.dark #notice {
+  color: #5cf2bd;
+}
+
+body.dark input,
+body.dark textarea {
+  background-color: #101e19;
+  color: #e0ece7;
+  border-color: #2b473c;
+}
+
+body.dark footer {
+  color: #9bb8ad;
 }
 
 table {

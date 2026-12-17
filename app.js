@@ -1,7 +1,19 @@
 const greeting = document.querySelector('#greeting');
 const countBox = document.querySelector('#count');
+const clickCountBox = document.querySelector('#click-count');
 const attendanceButton = document.querySelector('#attendance-button');
+const greetingButton = document.querySelector('#greeting-button');
 const darkButton = document.querySelector('#dark-button');
+
+// 인사 바꾸기 버튼용 응원 문구 목록 (필요하면 수업용 별칭을 넣어 수정)
+const greetings = [
+  '오늘도 담배 없이 상쾌한 하루 보내세요!',
+  '흡연 욕구가 올 땐 물 한 잔과 5분 심호흡을 해보세요!',
+  '혼자보다 함께하면 금연 성공 확률이 훨씬 올라갑니다!',
+  '작은 실천이 모여 건강한 내일을 만듭니다. 파이팅!'
+];
+let greetingIndex = 0;
+let clickCount = 0;
 
 // YYYY-MM-DD 형식 날짜 추출
 function getTodayString() {
@@ -99,9 +111,27 @@ if (attendanceButton) {
   });
 }
 
+// 인사 바꾸기 버튼 클릭 이벤트 (문구 변경 + 클릭 횟수 증가)
+if (greetingButton) {
+  greetingButton.addEventListener('click', function () {
+    if (greeting) {
+      greeting.textContent = greetings[greetingIndex];
+      greetingIndex = (greetingIndex + 1) % greetings.length;
+    }
+
+    clickCount += 1;
+    if (clickCountBox) {
+      clickCountBox.textContent = `인사 버튼 클릭 횟수: ${clickCount}회`;
+    }
+  });
+}
+
 // 다크 모드 버튼 (카운터와 무관하게 동작)
 if (darkButton) {
   darkButton.addEventListener('click', function () {
     document.body.classList.toggle('dark');
+    darkButton.textContent = document.body.classList.contains('dark')
+      ? '라이트 모드'
+      : '다크 모드';
   });
 }
